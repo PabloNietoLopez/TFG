@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador de Fondos de Inversión - TFG</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="main-navigation">
+        <a href="/" class="brand-logo-container">
+            <img src="/static/images/logo.svg" alt="TFG Logo">
+            <span>TFG Fondos de Inversión</span>
+        </a>
+        <div class="auth-buttons-container">
+            {% if user_is_logged_in %}
+            <button id="btnLogout" class="btn btn-ghost btn-md nav-link">Cerrar Sesión</button>
+            <a href="/panel_general" class="btn btn-primary-solid btn-md action-button-primary">Ir a la App</a>
+            {% else %}
+            <a href="/login" class="btn btn-ghost btn-md nav-link">Iniciar Sesión</a>
+            <a href="/register" class="btn btn-primary-solid btn-md action-button-primary">Registrarse</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- seccion init -->
+    <section class="welcome-section">
+        <h1 class="main-headline">Tu Copiloto Inteligente para Fondos de Inversión</h1>
+        <p class="intro-description">Descubre, analiza y compara fondos de inversión utilizando el poder de la
+            inteligencia
+            artificial. Toma decisiones informadas con datos en tiempo real.
+        </p>
+    </section>
+
+    <script type="module" src="/static/js/pages/home.js"></script>
+</body>
+
+</html>

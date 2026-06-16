@@ -1,0 +1,173 @@
+<!-- Section: Panel General -->
+<div id="section-panel_general" class="section-content">
+    <div class="layout-container-full">
+        <div class="layout-grid grid-12-2">
+            <!-- Fila 1: Balance y Activos -->
+            <!-- Contenedor Patrimonio -->
+            <div class="surface-card card-balance" id="cardPatrimonio">
+                <div class="card-header">
+                    <div class="header-title-group">
+                        <img src="/static/images/piggy_bank.svg" alt="Icono Patrimonio" class="header-icon">
+                        <h4>Mi Patrimonio</h4>
+                    </div>
+                    <span class="patrimonio-num-carteras" id="patrimonioNumCarteras"></span>
+                </div>
+                <div class="card-body patrimonio-body" id="patrimonioCuerpo">
+                    <!-- Estado vacío (sin carteras) -->
+                    <div class="patrimonio-empty hidden" id="patrimonioEmpty">
+                        <p class="patrimonio-empty-text">Crea tu primera cartera para ver tu patrimonio aquí.</p>
+                        <button class="btn btn-subtle btn-sm" onclick="window.quickActionCrearCartera()">Nueva Cartera
+                            con IA</button>
+                    </div>
+
+                    <!-- Contenido real -->
+                    <div class="patrimonio-content hidden" id="patrimonioContent">
+                        <!-- Valor principal -->
+                        <div class="patrimonio-main">
+                            <span class="patrimonio-valor" id="patrimonioValor"></span>
+                            <span class="patrimonio-badge" id="patrimonioBadge"></span>
+                        </div>
+
+                        <!-- Invertido -->
+                        <div class="patrimonio-meta">
+                            <span class="patrimonio-invertido" id="patrimonioInvertido"></span>
+                            <div class="patrimonio-periodo-group">
+                                <span class="patrimonio-periodo">Últimos 7 días</span>
+                                <span class="patrimonio-trend" id="patrimonioTendencia"></span>
+                            </div>
+                        </div>
+
+                        <!-- Sparkline -->
+                        <div class="patrimonio-sparkline-wrap">
+                            <canvas id="patrimonioSparkline"></canvas>
+                        </div>
+
+                        <!-- KPIs inferiores -->
+                        <div class="patrimonio-kpis">
+                            <div class="patrimonio-kpi">
+                                <span class="kpi-label">Rendimiento total</span>
+                                <span class="kpi-value" id="kpiRendimiento">—</span>
+                            </div>
+                            <div class="patrimonio-kpi-sep"></div>
+                            <div class="patrimonio-kpi">
+                                <span class="kpi-label">Riesgo</span>
+                                <span class="kpi-value risk-badge" id="kpiRiesgo">—</span>
+                            </div>
+                            <div class="patrimonio-kpi-sep"></div>
+                            <div class="patrimonio-kpi">
+                                <span class="kpi-label">Carteras activas</span>
+                                <span class="kpi-value" id="kpiCarteras">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="surface-card card-assets">
+                <div class="card-header">
+                    <div class="header-title-group">
+                        <img src="/static/images/donut-chart.svg" alt="Icono Distribución" class="header-icon">
+                        <h4>Diversificación por Sectores</h4>
+                    </div>
+                </div>
+                <div class="assets-split-body">
+                    <div class="assets-legend-side">
+                        <div id="distribution-legend" class="distribution-legend-split">
+                            <!-- Se puebla vía JS -->
+                        </div>
+                    </div>
+                    <div class="info-divider"></div>
+                    <div class="assets-chart-side">
+                        <div class="distribution-chart-wrapper-split">
+                            <canvas id="patrimonioDonut"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila 2: Acciones Rápidas e Información (Noticias + Mercados) -->
+            <div class="surface-card card-actions">
+                <div class="card-header">
+                    <div class="header-title-group">
+                        <img src="/static/images/fast.svg" alt="Icono Acciones Rápidas" class="header-icon">
+                        <h4>Acciones Rápidas</h4>
+                    </div>
+                </div>
+                <div class="card-body actions-container">
+                    <button class="quick-action-btn" onclick="window.quickActionCrearCartera()">
+                        <div class="quick-action-icon">
+                            <img src="/static/images/plus.svg" alt="Crear">
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-title">Nueva Cartera con IA</span>
+                            <span class="quick-action-desc">Define objetivos y activos con ayuda del chat</span>
+                        </div>
+                    </button>
+
+                    <button class="quick-action-btn" onclick="window.quickActionGenerarInforme()">
+                        <div class="quick-action-icon">
+                            <img src="/static/images/report.svg" alt="Informe">
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-title">Análisis de Carteras</span>
+                            <span class="quick-action-desc">Informe detallado de rendimiento y riesgo</span>
+                        </div>
+                    </button>
+
+                    <button class="quick-action-btn" onclick="window.quickActionConsultarMercado()">
+                        <div class="quick-action-icon">
+                            <img src="/static/images/magnifying_glass.svg" alt="Mercados">
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-title">Oportunidades</span>
+                            <span class="quick-action-desc">Explora activos con potencial de crecimiento</span>
+                        </div>
+                    </button>
+
+                    <button class="quick-action-btn secondary" onclick="window.AppController.navigateTo('carteras')">
+                        <div class="quick-action-icon">
+                            <img src="/static/images/wallet.svg" alt="Mis Carteras">
+                        </div>
+                        <div class="quick-action-text">
+                            <span class="quick-action-title">Gestionar Carteras</span>
+                            <span class="quick-action-desc">Ver detalle, editar o eliminar tus inversiones</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="surface-card card-info-combined">
+                <div class="info-split-container">
+                    <div class="info-section">
+                        <div class="card-header">
+                            <div class="header-title-group">
+                                <img src="/static/images/news.svg" alt="Icono Noticias" class="header-icon">
+                                <h4>Últimas Noticias</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+
+                            <div id="news-container" class="news-list-container">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-divider"></div>
+
+                    <div class="info-section">
+                        <div class="card-header">
+                            <div class="header-title-group">
+                                <img src="/static/images/market.svg" alt="Icono Mercados" class="header-icon">
+                                <h4>Mercados</h4>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="market-container" class="market-list-container">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

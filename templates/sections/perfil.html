@@ -1,0 +1,62 @@
+<!-- Section: Perfil -->
+<div id="section-perfil" class="section-content">
+    <div class="layout-container-full" style="overflow-y: auto; height: 100%; padding-bottom: 2rem;">
+        <div class="surface-card ajustes-card"
+            style="max-width: 650px; margin: 0 auto; height: auto; min-height: unset; flex: none; border-radius: var(--radius-xl);">
+            <div class="card-header" style="border-bottom: 1px solid var(--border);">
+                <div class="header-title-group">
+                    <h2>Mi Perfil</h2>
+                </div>
+            </div>
+
+            <div class="card-body ajustes-body">
+                <!-- ─── Nombre ─────────────────────────────── -->
+                <div class="ajustes-section">
+                    <div style="margin-bottom: 1.25rem;">
+                        <div class="ajustes-section-title-group">
+                            <h3>Nombre</h3>
+                        </div>
+                        <p class="ajustes-desc">Nombre asociado a tu cuenta</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <input type="text" id="perfilNombre" class="ajustes-select" style="flex: 1; min-width: 0;"
+                            placeholder="Tu nombre">
+                        <button class="btn btn-md btn-subtle" id="btnSaveNombre">Actualizar</button>
+                    </div>
+                </div>
+
+                <!-- ─── Email ──────────────────────────────── -->
+                <div class="ajustes-section">
+                    <div style="margin-bottom: 1.25rem;">
+                        <div class="ajustes-section-title-group">
+                            <h3>Email</h3>
+                        </div>
+                        <p class="ajustes-desc">Correo electrónico asociado a tu cuenta</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <input type="email" id="perfilEmail" class="ajustes-select" style="flex: 1; min-width: 0;"
+                            placeholder="tu@email.com">
+                        <button class="btn btn-md btn-subtle" id="btnSaveEmail">Actualizar</button>
+                    </div>
+                </div>
+
+                <!-- ─── Contraseña ──────────────────────────── -->
+                <div class="ajustes-section" style="border-bottom: none;">
+                    <div style="margin-bottom: 1.25rem;">
+                        <div class="ajustes-section-title-group">
+                            <h3>Contraseña</h3>
+                        </div>
+                        <p class="ajustes-desc">Introduce y confirma tu nueva contraseña</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <input type="password" id="perfilPassword" class="ajustes-select"
+                            style="flex: 1; min-width: 200px;" placeholder="Nueva contraseña">
+                        <input type="password" id="perfilPasswordConfirm" class="ajustes-select"
+                            style="flex: 1; min-width: 200px;" placeholder="Confirmar contraseña">
+                        <button class="btn btn-md btn-subtle" id="btnSavePassword">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

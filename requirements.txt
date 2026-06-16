@@ -1,0 +1,22 @@
+# API y servidor
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-dotenv>=1.0.0
+jinja2>=3.1.0
+python-multipart>=0.0.9
+requests>=2.31.0
+
+# IA
+google-genai>=0.1.0
+
+# Datos financieros con Yahoo Finance
+yfinance>=0.2.0
+
+# Base de datos
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Autenticación
+pwdlib[bcrypt]>=0.2.0
+python-jose[cryptography]>=3.3.0
+email-validator>=2.0.0

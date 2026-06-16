@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Comparador de Fondos de Inversión - TFG{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    {% include 'includes/header.html' %}
+
+    <div id="section-container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Chart.js para gráficas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Marked.js para parsear Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        // Inyectar IDs desde el backend (Jinja2)
+        window.currentConversationId = JSON.parse('{{ conversation_id if conversation_id else "null" }}');
+        window.currentCarteraId = JSON.parse('{{ cartera_id if cartera_id else "null" }}');
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+    <!-- Controlador de la App-->
+    <script type="module" src="/static/js/app.js"></script>
+
+</body>
+
+</html>

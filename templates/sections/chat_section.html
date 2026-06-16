@@ -1,0 +1,83 @@
+<!-- Section: Chat-->
+<div id="section-chat" class="section-content">
+    <div class="app-layout">
+
+        {% include 'includes/sidebar.html' %}
+
+        <!-- Contenido Principal del Chat -->
+        <main class="main-content">
+            <!-- Pantalla de Bienvenida (Inicial) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <h1 class="welcome-title" id="welcomeTitle">Hola, bienvenido</h1>
+                    <h2 class="welcome-subtitle">¿Por dónde empezamos?</h2>
+
+                    <div class="welcome-message-box">
+                        <p class="welcome-intro">¡Bienvenido! Soy tu asistente especializado en fondos de
+                            inversión.</p>
+                        <p class="welcome-capabilities">Puedo ayudarte a:</p>
+                        <ul class="welcome-list">
+                            <li>Encontrar fondos según tus preferencias usando lenguaje natural</li>
+                            <li>Comparar fondos de inversión según diferentes criterios</li>
+                            <li>Entender conceptos financieros relacionados con fondos</li>
+                        </ul>
+                        <p class="welcome-question">¿Qué tipo de fondos te interesan?</p>
+                    </div>
+
+                    <!-- Input Area para pantalla de bienvenida -->
+                    <div class="welcome-input-area">
+                        <form class="input-form" id="welcomeForm">
+                            <div class="input-container">
+                                <div class="input-wrapper">
+                                    <div class="textarea-wrapper">
+                                        <textarea id="welcomeInput" placeholder="Escribe tu mensaje aquí..." rows="1"
+                                            maxlength="8000"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-icon-circle btn-primary-solid btn-md btn-send" id="welcomeSendBtn">
+                                        <img src="/static/images/send.svg" width="24" height="24" alt="Enviar">
+                                    </button>
+                                </div>
+                                <span class="char-counter" id="welcomeCharCounter"
+                                    style="visibility: hidden;">0000/8000</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interfaz de Chat (Se muestra después del primer mensaje) -->
+            <div class="chat-interface" id="chatInterface" style="display: none;">
+                <div class="container">
+                    <main class="chat-container">
+                        <div class="chat-messages custom-scroll" id="chatMessages">
+                            <!-- Los mensajes se añadirán aquí dinámicamente -->
+                        </div>
+
+                        <!-- Input Area dentro del chat -->
+                        <footer class="input-area">
+                            <form class="input-form" id="chatForm">
+                                <div class="input-container">
+                                     <div class="input-wrapper">
+                                        <!-- Contenedor para el Quiz (Oculto por defecto) -->
+                                        <div id="quizContainer" class="quiz-input-container" style="display: none; width: 100%; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--bg-primary); padding: var(--spacing-sm); position: relative;">
+                                            <!-- El contenido del quiz se inyectará aquí -->
+                                        </div>
+                                        <div class="textarea-wrapper" id="inputWrapper">
+                                            <textarea id="messageInput" placeholder="Escribe tu mensaje aquí..."
+                                                rows="1" maxlength="8000"></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-icon-circle btn-primary-solid btn-md btn-send" id="sendBtn">
+                                            <img src="/static/images/send.svg" width="24" height="24" alt="Enviar">
+                                        </button>
+                                    </div>
+                                    <span class="char-counter" id="charCounter"
+                                        style="visibility: hidden;">0000/8000</span>
+                                </div>
+                            </form>
+                        </footer>
+                    </main>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

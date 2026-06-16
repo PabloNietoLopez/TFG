@@ -1,0 +1,253 @@
+<!-- Section: Carteras -->
+<div id="section-carteras" class="section-content empty-state-active">
+    <div class="layout-container-full">
+
+        <!-- Grid principal: col izq (Carteras + MásRentables) | col der (Panel detalle) -->
+        <div class="carteras-main-grid">
+
+            <!-- Columna izquierda: dos bloques apilados -->
+            <div class="carteras-left-col">
+
+                <!-- Bloque 1: Lista de Carteras -->
+                <div class="surface-card detail-panel panel-carteras-list">
+                    <div class="card-header">
+                        <div class="header-title-group">
+                            <img src="/static/images/wallet.svg" alt="Icono Cartera" class="header-icon">
+                            <h4>Carteras</h4>
+                        </div>
+                        <button class="btn btn-ghost btn-sm btn-nueva-cartera" id="btnNuevaCartera"
+                            title="Nueva cartera">
+                            <img src="/static/images/plus.svg" alt="Añadir" width="16" height="16">
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="carteras-search-bar">
+                            <input type="text" id="buscarCarteraInput" placeholder="Buscar cartera..."
+                                autocomplete="off">
+                        </div>
+                        <div class="carteras-list-scroll" id="carterasListContainer">
+                            <div class="carteras-list-empty" id="carterasListEmpty">
+                                <p>No hay carteras creadas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Más Rentables -->
+                <div class="surface-card carteras-top-row">
+                    <div class="card-header">
+                        <div class="header-title-group">
+                            <img src="/static/images/arrow_increasing.svg" alt="Icono Rentabilidad" class="header-icon">
+                            <h4>Más Rentables</h4>
+                        </div>
+                    </div>
+                    <div class="card-body top-carteras-body">
+                        <div class="top-carteras-grid" id="topCarterasGrid">
+                            <!-- Se rellena dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Columna derecha: panel grande (ocupa toda la altura) -->
+            <div class="carteras-right-col">
+
+                <!-- Panel Gráfica / Dinero (estado vacío + contenido selección) -->
+                <div class="surface-card detail-panel panel-dinero panel-detalle-grande" id="panelDetalleEvolucion">
+                    <!-- Estado vacío -->
+                    <div class="carteras-empty-state">
+                        <div class="empty-state-content">
+                            <h3>Elige una cartera</h3>
+                            <p>Selecciona o crea una cartera para ver su rendimiento detallado</p>
+                        </div>
+                    </div>
+
+                    <!-- Header (solo visible con selección) -->
+                    <div class="card-header selection-only">
+                        <div class="header-title-group">
+                            <img src="/static/images/coin.svg" alt="Icono Gráfica" class="header-icon">
+                            <h4>Gráfica</h4>
+                        </div>
+                        <div class="chart-mode-tabs">
+                            <button class="btn btn-tab active" data-mode="total" id="tabModoTotal">Total</button>
+                            <button class="btn btn-tab" data-mode="individual" id="tabModoIndividual">Activos</button>
+                        </div>
+                    </div>
+                    <div class="card-body panel-dinero-body selection-only">
+                        <div class="panel-dinero-stats">
+                            <div>
+                                <div class="dinero-total" id="dineroTotal"></div>
+                                <div class="dinero-cambio" id="dineroCambio"></div>
+                            </div>
+                        </div>
+                        <div class="dinero-evolucion-chart">
+                            <div class="evolucion-canvas-wrapper">
+                                <canvas id="carteraEvolucionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="dinero-invertido-label">
+                            Dinero invertido: <span id="dineroInvertido"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fila inferior derecha: Distribución + Historial (solo con selección) -->
+                <div class="carteras-detail-bottom selection-only">
+
+                    <!-- Distribución (Donut) -->
+                    <div class="surface-card">
+                        <div class="card-header dist-header">
+                            <div class="header-title-group">
+                                <img src="/static/images/donut-chart.svg" alt="Icono Distribución" class="header-icon">
+                                <h4>Distribución</h4>
+                            </div>
+                        </div>
+                        <div class="card-body top-row-donut">
+                            <div class="donut-chart-wrapper">
+                                <canvas id="carteraDonutChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historial -->
+                    <div class="surface-card detail-panel panel-historial">
+                        <div class="card-header">
+                            <div class="header-title-group">
+                                <img src="/static/images/calendar.svg" alt="Icono Historial" class="header-icon">
+                                <h4>Historial de Compras</h4>
+                            </div>
+                        </div>
+                        <div class="card-body historial-body">
+                            <div class="historial-list" id="historialList">
+                                <!-- Se rellena dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal: Nueva Cartera -->
+    <div class="cartera-modal-overlay" id="modalNuevaCartera">
+        <div class="cartera-modal">
+            <div class="modal-header">
+                <h3>Nueva Cartera</h3>
+                <button class="btn btn-ghost btn-icon btn-sm" id="modalCloseBtn">
+                    <img src="/static/images/close.svg" alt="Cerrar" width="20" height="20">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-form-group">
+                    <label for="carteraNombre">Nombre de la cartera</label>
+                    <input type="text" id="carteraNombre" placeholder="Ej: Mi cartera tech" autocomplete="off">
+                </div>
+
+                <div class="modal-activos-section">
+                    <label>Añadir Activos</label>
+                    <div class="activo-add-row" style="gap: 0.5rem; display: flex; width: 100%; align-items: center;">
+                        <div class="ticker-search-wrapper" style="flex: 2;">
+                            <input type="text" id="tickerSearchInput" placeholder="Ticker" autocomplete="off"
+                                class="modal-row-input">
+                            <div class="ticker-suggestions" id="tickerSuggestions"></div>
+                        </div>
+                        <div style="flex: 2;">
+                            <input type="date" id="carteraFecha" class="modal-row-input" title="Fecha de compra">
+                        </div>
+                        <div style="flex: 1.5;">
+                            <input type="number" id="tickerCifra" placeholder="Cifra" min="1" step="0.01"
+                                class="modal-row-input cifra-input">
+                        </div>
+                        <button class="btn btn-icon btn-ghost btn-md btn-add-activo" id="btnAddActivo"
+                            title="Añadir activo" style="flex-shrink: 0; height: 42px; width: 42px;">
+                            <img src="/static/images/plus.svg" alt="Añadir" width="16" height="16">
+                        </button>
+                    </div>
+
+                    <div class="activos-added-list" id="activosAddedList">
+                        <!-- Activos añadidos aparecen aquí -->
+                    </div>
+
+                    <div class="porcentaje-total-bar"
+                        style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px; margin-top: 10px;">
+                        <span>Inversión Total:</span>
+                        <span id="labelTotalInvertido" class="porcentaje-value"
+                            style="font-weight: 700; color: var(--primary);">0.00$</span>
+                    </div>
+                </div>
+
+                <div class="modal-error" id="modalError"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-subtle btn-md btn-create-cartera" id="btnCrearCartera">
+                    <img src="/static/images/check.svg" alt="Crear" width="16" height="16">
+                    Crear Cartera
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--EDITAR CARTERA -->
+    <div class="cartera-modal-overlay" id="modalEditarCartera">
+        <div class="cartera-modal">
+            <div class="modal-header">
+                <h3>Editar Cartera</h3>
+                <button class="btn btn-ghost btn-icon btn-sm" id="modalEditCloseBtn">
+                    <img src="/static/images/close.svg" alt="Cerrar" width="20" height="20">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-form-group">
+                    <label for="editCarteraNombre">Nombre de la cartera</label>
+                    <input type="text" id="editCarteraNombre" placeholder="Ej: Mi cartera tech" autocomplete="off">
+                </div>
+
+                <div class="modal-activos-section">
+                    <label>Añadir Activos</label>
+                    <div class="activo-add-row" style="gap: 0.5rem; display: flex; width: 100%; align-items: center;">
+                        <div class="ticker-search-wrapper" style="flex: 2;">
+                            <input type="text" id="editTickerSearchInput" placeholder="Ticker" autocomplete="off"
+                                class="modal-row-input">
+                            <div class="ticker-suggestions" id="editTickerSuggestions"></div>
+                        </div>
+                        <div style="flex: 2;">
+                            <input type="date" id="editCarteraFecha" class="modal-row-input" title="Fecha de compra">
+                        </div>
+                        <div style="flex: 1.5;">
+                            <input type="number" id="editTickerCifra" placeholder="Cifra" min="1" step="0.01"
+                                class="modal-row-input cifra-input">
+                        </div>
+                        <button class="btn btn-icon btn-ghost btn-md btn-add-activo" id="btnEditAddActivo"
+                            title="Añadir activo" style="flex-shrink: 0; height: 42px; width: 42px;">
+                            <img src="/static/images/plus.svg" alt="Añadir" width="16" height="16">
+                        </button>
+                    </div>
+
+                    <div class="activos-added-list" id="editActivosAddedList">
+                        <!-- activos nuevos aparecen aqui -->
+                    </div>
+
+                    <div class="porcentaje-total-bar"
+                        style="border-top: 1px solid rgba(0,0,0,0.05); padding-top: 15px; margin-top: 10px;">
+                        <span>Inversión Total:</span>
+                        <span id="editLabelTotalInvertido" class="porcentaje-value"
+                            style="font-weight: 700; color: var(--primary);">0.00$</span>
+                    </div>
+                </div>
+
+                <div class="modal-error" id="editModalError"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-subtle btn-md btn-create-cartera" id="btnGuardarCartera">
+                    <img src="/static/images/check.svg" alt="Guardar" width="16" height="16">
+                    Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

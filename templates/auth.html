@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Comparador de Fondos de Inversión</title>
+    <link rel="icon" type="image/svg+xml" href="/static/images/logo.svg">
+    <!-- Enlace a la hoja de estilos de forma correcta -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Preconectarnos a la fuente de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Cargar la fuente que queremos -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="login-screen">
+        <a href="/" class="btn-back-home">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver al inicio</span>
+        </a>
+        <div class="login-container">
+            <!-- Card de formularios -->
+            <div class="login-card">
+
+                <div class="login-forms-container">
+                    <!-- Formulario de Login -->
+                    <form class="login-form active" id="loginForm">
+                        <h2 class="form-title">Iniciar Sesión</h2>
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="Introduce tu email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Contraseña</label>
+                            <input type="password" id="loginPassword" name="password" placeholder="Contraseña" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full btn-submit" id="loginBtn">
+                            <span class="btn-text">Iniciar Sesión</span>
+                            <span class="btn-loading" style="display: none;">
+                                <span class="spinner"></span>
+                                Cargando...
+                            </span>
+                        </button>
+                        <p class="form-switch">
+                            ¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a>
+                        </p>
+                    </form>
+
+                    <!-- Formulario de Registro -->
+                    <form class="login-form" id="registerForm">
+                        <h2 class="form-title">Crear Cuenta</h2>
+                        <div class="form-group">
+                            <label for="registerName">Nombre</label>
+                            <input type="text" id="registerName" name="nombre" placeholder="Introduce tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" name="email" placeholder="Introduce tu email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Contraseña</label>
+                            <input type="password" id="registerPassword" name="password"
+                                placeholder="Mínimo 6 caracteres" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPasswordConfirm">Confirmar Contraseña</label>
+                            <input type="password" id="registerPasswordConfirm" name="passwordConfirm"
+                                placeholder="Repite tu contraseña" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full btn-submit" id="registerBtn">
+                            <span class="btn-text">Crear Cuenta</span>
+                            <span class="btn-loading" style="display: none;">
+                                <span class="spinner"></span>
+                                Creando...
+                            </span>
+                        </button>
+                        <p class="form-switch">
+                            ¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de mensajes -->
+    <div class="toast-container" id="toastContainer">
+        <div class="toast" id="loginMessage"></div>
+    </div>
+
+    <script type="module" src="/static/js/pages/auth.js"></script>
+</body>
+
+</html>
